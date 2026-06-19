@@ -1497,7 +1497,7 @@ class BackgroundService {
     }
 
 
-      // 🔹 Loop data dari Odoo
+      // 🔹 Loop data dari PORTAL
       int insertedCount = 0;
 
       for (var item in data) {
@@ -1506,17 +1506,27 @@ class BackgroundService {
         final rawTanggal = item['tgl_audit'];
         final odooId = item['id']; // INI ADALAH LARA ID SEBENERNYA
         final state = item['state'];
-        
-        if (state != 'audit_day') {
-          await database.delete(
-            'supplier_audit',
-            where: 'id_odoo = ?',
-            whereArgs: [odooId],
-          );
 
-          print("🗑️ Hapus ${item['name']} karena state = $state");
-          continue;
-        }
+        // =====================================================
+        // ⚠️ PERUBAHAN: state != 'audit_day' TIDAK LAGI DI-DELETE.
+        // Sekarang tetap di-UPDATE (treat seperti data biasa),
+        // supaya child data (quest_line, general_issue, dst)
+        // tidak ikut hilang dan tidak jadi orphan.
+        // Kalau memang butuh perilaku berbeda untuk state ini
+        // (misal: tandai non-aktif), bisa ditambahkan flag khusus
+        // di updateAuditOnly / insert, bukan di-delete.
+        // =====================================================
+        
+        // if (state != 'audit_day') {
+        //   await database.delete(
+        //     'supplier_audit',
+        //     where: 'id_odoo = ?',
+        //     whereArgs: [odooId],
+        //   );
+
+        //   print("🗑️ Hapus ${item['name']} karena state = $state");
+        //   continue;
+        // }
 
        
         // 🔹 Cek apakah sudah ada di lokal
