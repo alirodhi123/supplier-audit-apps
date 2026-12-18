@@ -175,9 +175,7 @@ class DashboardAuditPage extends GetView<DashboardController> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        statusFilterButton(label: "Draft", status: AuditStatus.draft, controller: controller),
-                        const SizedBox(width: 8),
-                        statusFilterButton(label: "Prepared", status: AuditStatus.prepared, controller: controller),
+                        statusFilterButton(label: "All", status: AuditStatus.all, controller: controller),
                         const SizedBox(width: 8),
                         statusFilterButton(label: "Audit Day", status: AuditStatus.auditDay, controller: controller),
                         const SizedBox(width: 8),

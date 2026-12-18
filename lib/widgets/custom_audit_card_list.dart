@@ -71,6 +71,8 @@ class AuditCard extends StatelessWidget {
                     color: AuditStateHelper.color(state).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(50),
                   ),
+                  
+                  // WIDGET STATUS
                   child: Text(
                     AuditStateHelper.label(state),
                     style: TextStyle(

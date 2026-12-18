@@ -19,8 +19,7 @@ import 'package:supplier_audit_apps/widgets/custom_snackbar.dart';
 import 'package:supplier_audit_apps/widgets/custom_sync_dialog.dart';
 
 enum AuditStatus {
-  draft,
-  prepared,
+  all,
   auditDay,
   auditResult,
   finish,
@@ -37,6 +36,7 @@ class DashboardController extends GetxController {
   /// 🔥 INI YANG DIPANTAU OLEH Obx
   // var fetchAudit = <Map<String, dynamic>>[].obs;
   var fetchAudit = <AuditItem>[].obs;
+  var allAuditData = <AuditItem>[].obs;
   var isLoading = true.obs;
   final DBHelper db = DBHelper.instance;
   
@@ -46,7 +46,7 @@ class DashboardController extends GetxController {
   final RxString searchText = "".obs;
   final RxBool isSyncing = false.obs;
   final isOnline = true.obs;
-  final selectedStatus = AuditStatus.draft.obs;
+  final selectedStatus = AuditStatus.all.obs;
   final pageController = PageController();
 
   /// 🔹 Listener untuk koneksi internet
@@ -145,7 +145,23 @@ class DashboardController extends GetxController {
   // SET STATUS FILTER
   void setStatus(AuditStatus status) {
     selectedStatus.value = status;
-    // TODO: trigger filter data di sini
+    if (status == AuditStatus.all) {
+      fetchAudit.assignAll(allAuditData);
+    } else {
+      final statusStr = _statusToString(status);
+      fetchAudit.assignAll(
+        allAuditData.where((item) => item.status == statusStr).toList()
+      );
+    }
+  }
+
+String _statusToString(AuditStatus status) {
+    switch (status) {
+      case AuditStatus.all:         return '';
+      case AuditStatus.auditDay:    return 'audit_day';
+      case AuditStatus.auditResult: return 'audit_result';
+      case AuditStatus.finish:      return 'finish';
+    }
   }
 
   // =======================
@@ -257,6 +273,7 @@ class DashboardController extends GetxController {
       
       // Mapping Map → AuditItem
       fetchAudit.assignAll(data.map((e) => AuditItem.fromMap(e)).toList());
+      allAuditData.assignAll(fetchAudit);
       
       
       print("📋 Fetch data audit: ${fetchAudit.length} record");

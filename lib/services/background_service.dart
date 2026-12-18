@@ -1720,6 +1720,26 @@ class BackgroundService {
 
       print("🟢 HEADER UPDATED localId=$name");
 
+      // ▼▼▼▼▼▼▼▼▼▼ BAGIAN BARU DISISIPKAN DI SINI ▼▼▼▼▼▼▼▼▼▼
+      /// ================= SYNC AUDITORS (DELETE + REINSERT) =================
+      await txn.delete(
+        'auditors',
+        where: 'supplier_audit_id = ?',
+        whereArgs: [localId],
+      );
+
+      if (item['auditors'] != null && item['auditors'].isNotEmpty) {
+        for (var a in item['auditors']) {
+          await txn.insert('auditors', {
+            'supplier_audit_id': localId,
+            'employee_name': a['employee_name'],
+          });
+        }
+      }
+
+      print("🟢 AUDITORS SYNCED (${item['auditors']?.length ?? 0} auditor)");
+      // ▲▲▲▲▲▲▲▲▲▲ BAGIAN BARU SELESAI ▲▲▲▲▲▲▲▲▲▲
+
 
       /// ================= UPDATE QUEST LINE =================
       if (item['quest_line'] != null) {

@@ -7,12 +7,10 @@ class AuditStateHelper {
     switch (state) {
       case 'audit_day':
         return 'Audit Day';
-      case 'approved':
-        return 'Approved';
-      case 'pending':
-        return 'Pending';
-      case 'rejected':
-        return 'Rejected';
+      case 'audit_result':
+        return 'Audit Result';
+      case 'finish':
+        return 'Finish';
       default:
         return state?.replaceAll('_', ' ').toUpperCase() ?? '-';
     }
@@ -23,12 +21,10 @@ class AuditStateHelper {
     switch (state) {
       case 'audit_day':
         return Colors.blue;
-      case 'approved':
-        return Colors.green;
-      case 'pending':
+      case 'audit_result':
         return Colors.orange;
-      case 'rejected':
-        return Colors.red;
+      case 'finish':
+        return Colors.green;
       default:
         return Colors.grey;
     }
